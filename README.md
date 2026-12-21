@@ -1,22 +1,22 @@
-# HomeSweetHome – Hauskauf-Planer
+# HomeSweetHome – home purchase planner
 
-> Hobbyprojekt. **Online nutzen:** https://kungfubrot.github.io/HomeSweetHome/
+> Hobby project. **Use online:** https://kungfubrot.github.io/HomeSweetHome/ (user interface in German)
 
-Ein Rechner für den Hauskauf: Wie teuer darf das Haus sein, was kosten Nebenkosten und Finanzierung, wann ist es abbezahlt?
-Drei Szenarien (niedriges, mittleres, hohes Risiko) werden nebeneinander gerechnet, jeder Schritt ist erklärt.
+A calculator for buying a house: how expensive can the house be, what do the extra costs and financing amount to, when is it paid off?
+Three scenarios (low, medium, high risk) are calculated side by side, and every step is explained.
 
-Die ganze Anwendung ist eine einzige statische HTML-Datei ohne Build-Schritt und ohne Abhängigkeiten.
+The whole application is a single static HTML file with no build step and no dependencies.
 
-## Datenschutz und Sicherheit
+## Privacy and security
 
-- **Eingaben verlassen den Browser nicht.** Gespeichert wird nur im `localStorage` des eigenen Browsers. Sicherungen lassen sich als JSON-Datei exportieren und wieder einlesen.
-- **Keine Verbindungen nach außen.** Eine Content-Security-Policy verbietet dem Skript jede Netzwerkverbindung (`connect-src 'none'`), Formular-Absendungen und das Nachladen fremder Ressourcen. Schriften (Barlow, SIL OFL 1.1) liegen lokal unter `fonts/`, statt von Google Fonts geladen zu werden.
-- **Kein HTML aus Nutzereingaben.** Alle Texte aus Eingaben und importierten Sicherungen werden escaped. Importierte Dateien laufen durch eine Whitelist (`sanitize`), die nur bekannte Felder mit begrenzten Wertebereichen übernimmt.
-- **Teilen per Link überträgt keine Daten.** Der `#Anker` in der Adresszeile klappt nur einen Abschnitt auf und wird vorher geprüft.
+- **Input never leaves the browser.** It is stored only in the `localStorage` of your own browser. Backups can be exported as a JSON file and imported again.
+- **No outgoing connections.** A Content Security Policy blocks every network connection from the script (`connect-src 'none'`), form submissions and loading of third-party resources. Fonts (Barlow, SIL OFL 1.1) are stored locally in `fonts/` instead of being loaded from Google Fonts.
+- **No HTML from user input.** All text from inputs and imported backups is escaped. Imported files pass through a whitelist (`sanitize`) that accepts only known fields with limited value ranges.
+- **Sharing a link transfers no data.** The `#anchor` in the address bar only opens a section and is checked first.
 
-## Lokal starten
+## Run locally
 
-`index.html` direkt im Browser öffnen, oder mit einem beliebigen statischen Server, z. B.:
+Open `index.html` directly in the browser, or use any static server, for example:
 
 ```bash
 npx http-server . -p 8765
