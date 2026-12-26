@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="utf-8">
+  <!-- Only this website, the interest rates of the Bundesbank and the map. Nothing from Google. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.statistiken.bundesbank.de https://tile.openstreetmap.org; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0c11">
+  <meta name="description" content="Wie teuer darf euer Haus sein, welche Häuser passen dazu, und wo gibt es den Kredit?">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HomeSweetHome">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <title>HomeSweetHome</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a0c11; color: #eef0f6; font: 17px/1.5 system-ui, sans-serif; }
+    #start { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; padding: 2rem; }
+    #start img { width: 88px; }
+    #start a { color: #6fd9ac; }
+  </style>
+</head>
+<body>
+  <div id="start">
+    <img src="icon.svg" alt="HomeSweetHome">
+    <noscript>Diese Seite braucht JavaScript. Es gibt sie auch als <a href="https://github.com/KungFuBrot/HomeSweetHome#install">App für Android</a>.</noscript>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+name: homesweethome
+description: "Home purchase planner: what may the house cost, which houses fit, and where to ask for a loan."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  cupertino_ui: ^1.1.8
+  http: ^1.7.0
+  path_provider: ^2.1.7
+  url_launcher: ^6.3.3
+  geolocator: ^14.0.1
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/places.json
+    - assets/banks.json
+    - assets/interest.json
+    - assets/fonts/LICENSE.txt
+  # The font of Android phones. The website would otherwise fetch it from Google.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/roboto-regular.ttf
+        - asset: assets/fonts/roboto-medium.ttf
+          weight: 500
+        - asset: assets/fonts/roboto-bold.ttf
+          weight: 700

@@ -1,7 +1,12 @@
-# Nur die veroeffentlichte Seite gehoert ins Repo.
-# Exporte (*.json), Tabellen und Notizen mit eigenen Zahlen bleiben lokal.
+# Exports, tables and notes with real figures stay on this computer.
 *.json
 *.xlsx
 *.csv
 *.txt
-!fonts/OFL.txt
+!classic/fonts/OFL.txt
+!app/assets/*.json
+!app/assets/fonts/LICENSE.txt
+!app/web/manifest.json
+!app/test/fixtures/plans.json
+
+__pycache__/

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The house of HouseMark in lib/ui.dart, inside the safe zone of adaptive icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="18" android:translateY="18" android:scaleX="2.25" android:scaleY="2.25">
+        <path android:pathData="M6 15.4L16 6.8L26 15.4" android:strokeColor="#EEF0F6" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M9 16V25H23V16" android:strokeColor="#EEF0F6" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M16 22C13.6 20.2 12 18.9 12 17C12 14.6 15 14.2 16 16.2C17 14.2 20 14.6 20 17C20 18.9 18.4 20.2 16 22Z" android:fillColor="#6FD9AC" />
+    </group>
+</vector>

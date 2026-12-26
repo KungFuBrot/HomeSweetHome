@@ -1,23 +1,40 @@
-# HomeSweetHome – home purchase planner
+# HomeSweetHome 🏡
 
-> Hobby project. **Use online:** https://kungfubrot.github.io/HomeSweetHome/ (user interface in German)
+**How much may our house cost, which houses fit, and who lends us the money?** A website and Android app for buying a house in Germany. In **German and English**, in the style of [Durchblick](https://github.com/KungFuBrot/Durchblick) and [ActivityFinder](https://github.com/KungFuBrot/ActivityFinder).
 
-A calculator for buying a house: how expensive can the house be, what do the extra costs and financing amount to, when is it paid off?
-Three scenarios (low, medium, high risk) are calculated side by side, and every step is explained.
+### ➜ [Open in the browser](https://kungfubrot.github.io/HomeSweetHome/) or [install the Android app](#install)
 
-The whole application is a single static HTML file with no build step and no dependencies.
+<img src="docs/budget.jpg" alt="The highest price for an invented family, with instalment and loan" width="200"> <img src="docs/houses.jpg" alt="Searches around Lübeck and saved houses, checked against the budget" width="200"> <img src="docs/house.jpg" alt="One house compared with the limits at low, medium and high risk" width="200"> <img src="docs/loan.jpg" alt="The loan needed and current interest rates" width="200">
 
-## Privacy and security
+## Install
 
-- **Input never leaves the browser.** It is stored only in the `localStorage` of your own browser. Backups can be exported as a JSON file and imported again.
-- **No outgoing connections.** A Content Security Policy blocks every network connection from the script (`connect-src 'none'`), form submissions and loading of third-party resources. Fonts (Barlow, SIL OFL 1.1) are stored locally in `fonts/` instead of being loaded from Google Fonts.
-- **No HTML from user input.** All text from inputs and imported backups is escaped. Imported files pass through a whitelist (`sanitize`) that accepts only known fields with limited value ranges.
-- **Sharing a link transfers no data.** The `#anchor` in the address bar only opens a section and is checked first.
+1. On the phone, download [HomeSweetHome-1.0.0.apk](https://github.com/KungFuBrot/HomeSweetHome/releases/download/v1.0.0/HomeSweetHome-1.0.0.apk) (Android 8 or newer).
+2. Open the file. Android asks once whether your browser may install apps: allow it.
+3. If Play Protect warns about an unknown developer, choose **More details → Install anyway**. The app is not in the Play Store, so Google does not know it.
 
-## Run locally
+## What it does
 
-Open `index.html` directly in the browser, or use any static server, for example:
+- **Budget:** the highest price at low, medium and high risk, or for the instalment you would like to pay. Every step is explained and can be changed.
+- **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits.
+- **Loan:** current interest rates, banks nearby, intermediaries, subsidies, and your offers side by side
+- **Tips:** what raises your price the most
 
-```bash
-npx http-server . -p 8765
+## Good to know
+
+- **Your figures stay on your device.** No account, no tracking, no ads. A portal you tap gets place, radius, price and size, nothing else.
+- **The app shows no adverts itself,** as no portal gives them away. The lists of banks are neither ratings nor advertising.
+- It is a calculator with simplified assumptions, **not financial, tax or legal advice**.
+
+The [first version of the planner](https://kungfubrot.github.io/HomeSweetHome/classic/) is still there. The website takes over what you entered in it, and its backups work in the app.
+
+## Run it yourself
+
+```sh
+cd app && flutter test && flutter build apk
 ```
+
+Data, formulas and releases: [docs/technical.md](docs/technical.md)
+
+## Sources
+
+[Deutsche Bundesbank](https://www.bundesbank.de/) (interest rates), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL; banks, map, postal codes), [GeoNames](https://www.geonames.org/) (CC BY 4.0), [KfW](https://www.kfw.de/308) (subsidised loan). Fonts: Roboto (Apache 2.0), Barlow (OFL 1.1).

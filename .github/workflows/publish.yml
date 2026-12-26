@@ -1,0 +1,60 @@
+# The website is the app itself, built for the browser. So every change is online a few minutes after the push.
+name: Publish website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths-ignore: ["docs/**", "**.md"]
+
+env:
+  FLUTTER: "3.50.4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test and build the app for the browser
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter --disable-analytics
+          cd app
+          flutter test
+          # Without the second option parts of it would be fetched from Google.
+          flutter build web --base-href "/${GITHUB_REPOSITORY#*/}/" --no-web-resources-cdn --no-wasm-dry-run
+
+      # The first version of the planner stays reachable at /classic/.
+      - name: Put both versions together
+        run: |
+          cp -r app/build/web site
+          cp -r classic site/classic
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
