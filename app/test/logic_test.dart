@@ -14,6 +14,7 @@ import 'package:homesweethome/portals.dart';
 import 'package:homesweethome/spots.dart';
 import 'package:homesweethome/store.dart';
 import 'package:homesweethome/texts.dart';
+import 'package:homesweethome/viewing.dart';
 import 'package:homesweethome/what_if.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -27,6 +28,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Towns towns;
   setUpAll(() async => towns = await Towns.load());
+
+  test('the viewing checklist is the same in both languages, and its short form is short', () {
+    List<ViewingPoint> points(Lang lang) => [for (final part in viewingList(Texts(lang))) ...part.points];
+    final german = points(Lang.de), english = points(Lang.en);
+    expect({for (final p in german) p.id}.length, german.length);
+    expect([for (final p in english) (p.id, p.important)], [for (final p in german) (p.id, p.important)]);
+    expect(german.where((p) => p.important).length, inInclusiveRange(8, 15));
+  });
 
   group('advert', () {
     test('of a portal, copied as a whole', () {
@@ -201,6 +210,25 @@ https://www.immobilienscout24.de/expose/123456789.
       expect(again.houses.single.name, 'Haus');
       expect(again.offers.single.lender, 'Bank');
       expect(again.newId(), 3);
+    });
+
+    test('every house keeps its own ticks of the viewing checklist', () {
+      final store = MemoryStore();
+      planner(store)
+        ..houses.addAll([House(id: 1, name: 'A'), House(id: 2, name: 'B')])
+        ..tick(1, 'damp', true)
+        ..tick(1, 'roof', true)
+        ..tick(1, 'roof', false)
+        ..tick(noHouse, 'tools', true)
+        ..tick(2, 'lead', true)
+        ..save();
+      final again = planner(store);
+      expect(again.viewed, {1: {'damp'}, noHouse: {'tools'}, 2: {'lead'}});
+      again.houses.removeLast();
+      expect(again.newId(), 3); // not 2, or the next house would start with these ticks
+      again.save();
+      expect(planner(store).viewed.keys, {1, noHouse});
+      expect(planner(MemoryStore(again.backup().replaceFirst('"viewed": {', '"viewed": {"x": 1, "1": 5, "7": [],'))).viewed.keys, isNot(contains(7)));
     });
 
     test('starts anew when the saved file is damaged', () {

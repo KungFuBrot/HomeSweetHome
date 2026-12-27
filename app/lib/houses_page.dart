@@ -237,6 +237,8 @@ class _Pinned implements Located {
   double get lon => house.spot!.lon + (house.id % 7 - 3) * 0.002;
 }
 
+String houseName(House h, Texts t) => h.name.isEmpty ? t('Haus ohne Namen', 'House without a name') : h.name;
+
 /// "Passt bei mittlerem Risiko" and the like, with its colour and icon.
 (String, Color, IconData) verdict(HouseCheck check, double price, Texts t) {
   if (price <= 0) return (t('Preis fehlt', 'No price yet'), Palette.muted, Icons.help_outline);
@@ -267,7 +269,7 @@ class HouseCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(h.name.isEmpty ? t('Haus ohne Namen', 'House without a name') : h.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: titleText),
+          Text(houseName(h, t), maxLines: 2, overflow: TextOverflow.ellipsis, style: titleText),
           const SizedBox(height: 4),
           Text(
             [

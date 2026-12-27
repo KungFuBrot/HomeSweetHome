@@ -8,7 +8,7 @@ import 'texts.dart';
 import 'ui.dart';
 
 /// Must match `version` in pubspec.yaml; a test checks that.
-const appVersion = '1.0.0';
+const appVersion = '1.1.0';
 
 const repoUrl = 'https://github.com/KungFuBrot/HomeSweetHome';
 const appSite = 'https://kungfubrot.github.io/HomeSweetHome/';

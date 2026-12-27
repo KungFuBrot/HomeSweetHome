@@ -8,7 +8,7 @@
 
 ## Install
 
-1. On the phone, download [HomeSweetHome-1.0.0.apk](https://github.com/KungFuBrot/HomeSweetHome/releases/download/v1.0.0/HomeSweetHome-1.0.0.apk) (Android 8 or newer).
+1. On the phone, download [HomeSweetHome-1.1.0.apk](https://github.com/KungFuBrot/HomeSweetHome/releases/download/v1.1.0/HomeSweetHome-1.1.0.apk) (Android 8 or newer).
 2. Open the file. Android asks once whether your browser may install apps: allow it.
 3. If Play Protect warns about an unknown developer, choose **More details → Install anyway**. The app is not in the Play Store, so Google does not know it.
 
@@ -17,7 +17,7 @@
 - **Budget:** the highest price at low, medium and high risk, or for the instalment you would like to pay. Every step is explained and can be changed.
 - **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits.
 - **Loan:** current interest rates, banks nearby, intermediaries, subsidies, and your offers side by side
-- **Tips:** what raises your price the most
+- **Tips:** a checklist for viewing a house, and what raises your price the most
 
 ## Good to know
 

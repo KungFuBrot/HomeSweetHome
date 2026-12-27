@@ -18,6 +18,9 @@ import 'texts.dart';
 /// Which limit counts: one of the three levels of risk, or the family's own instalment.
 const ownInstalment = 3;
 
+/// Ticks of the viewing checklist that belong to no saved house.
+const noHouse = 0;
+
 class Planner extends ChangeNotifier {
   Planner({required this._store, required this._textsFor}) {
     _load();
@@ -44,6 +47,9 @@ class Planner extends ChangeNotifier {
 
   List<House> houses = [];
   List<Offer> offers = [];
+
+  /// Ticked points of the viewing checklist, for each house by its id.
+  Map<int, Set<String>> viewed = {};
 
   Lang? get lang => _lang;
   Texts get texts => _textsFor(_lang);
@@ -90,6 +96,12 @@ class Planner extends ChangeNotifier {
     if (j['minRooms'] case final int v) minRooms = v.clamp(0, 20);
     houses = [for (final h in j['houses'] is List ? j['houses'] as List : const []) ?House.fromJson(h)];
     offers = [for (final o in j['offers'] is List ? j['offers'] as List : const []) ?Offer.fromJson(o)];
+    final kept = {noHouse, for (final h in houses) h.id};
+    viewed = {
+      if (j['viewed'] case final Json all)
+        for (final MapEntry(:key, :value) in all.entries)
+          if (int.tryParse(key) case final id? when kept.contains(id) && value is List) id: {...value.whereType<String>()},
+    };
     result = calculate(plan);
     return true;
   }
@@ -97,6 +109,7 @@ class Planner extends ChangeNotifier {
   Json _toJson() => {
     'app': 'homesweethome', 'lang': ?_lang?.name, 'example': example, 'plan': plan.toJson(), 'spot': ?spot?.toJson(), 'radius': radius, 'basis': basis, 'minArea': minArea, 'minRooms': minRooms, //
     'houses': [for (final h in houses) h.toJson()], 'offers': [for (final o in offers) o.toJson()],
+    'viewed': {for (final MapEntry(:key, :value) in viewed.entries) if (value.isNotEmpty) '$key': [...value]},
   };
 
   // ---------------------------------------------------------------- changes
@@ -114,6 +127,12 @@ class Planner extends ChangeNotifier {
     change();
     _changed();
   }
+
+  /// Ticks a point of the viewing checklist, or takes the tick away.
+  void tick(int house, String point, bool on) => set(() {
+    final ticks = viewed.putIfAbsent(house, () => {});
+    on ? ticks.add(point) : ticks.remove(point);
+  });
 
   void reset() {
     _startAnew();
@@ -142,7 +161,8 @@ class Planner extends ChangeNotifier {
     super.dispose();
   }
 
-  int newId() => [0, ...houses.map((h) => h.id), ...offers.map((o) => o.id)].reduce(max) + 1;
+  /// Also skips deleted houses that still have ticks, so that a new house does not take them over.
+  int newId() => [0, ...houses.map((h) => h.id), ...offers.map((o) => o.id), ...viewed.keys].reduce(max) + 1;
 
   // ---------------------------------------------------------------- limits
 

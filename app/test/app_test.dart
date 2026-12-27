@@ -176,6 +176,53 @@ void main() {
     s.planner.save();
   });
 
+  for (final lang in Lang.values) {
+    for (final (name, size, text) in [('a small phone', const Size(320, 640), 1.0), ('large letters', const Size(360, 740), 1.6)]) {
+      testWidgets('the viewing checklist fits on $name, ${lang.name}', (tester) async {
+        final s = services(lang, full: true), t = Texts(lang);
+        await open(tester, s, size: size, text: text);
+        await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.byIcon(Icons.lightbulb_outline)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t('Checkliste für die Besichtigung', 'Checklist for the viewing')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t('Ganze Liste', 'Whole list')));
+        await tester.pumpAndSettle();
+        for (var i = 0; i < 30; i++) {
+          await tester.drag(find.byType(ListView).hitTestable().first, const Offset(0, -500));
+          await tester.pumpAndSettle();
+        }
+        expect(find.text(t('Bleirohre: Verbraucherzentrale', 'Lead pipes: Verbraucherzentrale')).hitTestable(), findsOneWidget); // the end
+        s.planner.save();
+      });
+    }
+  }
+
+  testWidgets('points of the checklist are ticked for one house', (tester) async {
+    final s = services(Lang.de, full: true);
+    await open(tester, s);
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.byIcon(Icons.lightbulb_outline)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Checkliste für die Besichtigung'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Allgemein'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Zu teuer').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pumpAndSettle();
+    expect(s.planner.viewed, {2: {'flood'}});
+    expect(find.textContaining('1 von '), findsOneWidget);
+    final clear = find.text('Alle Häkchen löschen');
+    await reach(tester, clear);
+    await tester.tap(clear);
+    await tester.pumpAndSettle();
+    expect(s.planner.viewed, isEmpty);
+    await tester.tap(find.text('Rückgängig'));
+    await tester.pumpAndSettle();
+    expect(s.planner.viewed, {2: {'flood'}});
+    s.planner.save();
+  });
+
   testWidgets('back leads to the first tab', (tester) async {
     final s = services(Lang.en);
     await open(tester, s);

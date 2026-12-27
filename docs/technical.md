@@ -34,9 +34,17 @@ No portal allows other apps to show its adverts: the [API of ImmoScout24](https:
 - **Banks nearby:** names in OpenStreetMap are often only "Sparkasse". `scripts/banks.py` gives such branches the name of the savings bank next to them, leaves out banks that do not finance houses, and keeps a website only if most branches agree on it. Some entries will be wrong or outdated.
 - **Lists of lenders:** `app/lib/lenders.dart`, alphabetical, without commission. Check the links before a release.
 
+## Viewing a house
+
+`app/lib/viewing.dart` holds the checklist; every point has an `id`, under which the ticks of each house are saved. The points come from the checklists of [Finanztip](https://www.finanztip.de/baufinanzierung/checkliste-hausbesichtigung/), [Dr. Klein](https://www.drklein.de/checkliste-hausbesichtigung.html) and Haus & Grund Bayern, the duties from the law, read on 27 December 2026:
+
+- Insulating roof or top ceiling and pipes within two years of a purchase: §§ 35 and 69 [GModG](https://www.gesetze-im-internet.de/geg/), for houses with one or two flats whose owner already lived there on 1 February 2002. The duty to replace boilers after 30 years is gone (§ 72 is repealed), although many guides still name it.
+- Energy certificate at the viewing at the latest: § 80 (4) GModG.
+- Lead pipes: [§ 17 TrinkwV](https://www.gesetze-im-internet.de/trinkwv_2023/__17.html).
+
 ## To check every year
 
-Property transfer tax (`transferTax`), child benefit (`childBenefit`), amounts and limits of KfW 308 (`OldHouseLoan`); the guideline of that programme ran until 31 December 2026.
+The duties in the viewing checklist (above), property transfer tax (`transferTax`), child benefit (`childBenefit`), amounts and limits of KfW 308 (`OldHouseLoan`); the guideline of that programme ran until 31 December 2026.
 
 ## App
 

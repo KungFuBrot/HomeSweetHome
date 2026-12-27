@@ -8,6 +8,7 @@ import 'services.dart';
 import 'steps.dart';
 import 'texts.dart';
 import 'ui.dart';
+import 'viewing_page.dart';
 import 'what_if.dart';
 
 class TipsPage extends StatelessWidget {
@@ -23,6 +24,19 @@ class TipsPage extends StatelessWidget {
       builder: (context, _) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
+          RowPanel(
+            children: [
+              LinkRow(
+                icon: Icons.checklist,
+                title: t('Checkliste für die Besichtigung', 'Checklist for the viewing'),
+                text: t('Was ihr euch ansehen und fragen solltet', 'What to look at and what to ask'),
+                onTap: () => openViewing(context, services.planner),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Heading(t('Mehr Haus fürs Geld', 'More house for the money')),
+          const SizedBox(height: 6),
           Text(t('Was euren Kaufpreis am meisten hebt, bei mittlerem Risiko gerechnet.', 'What raises your price the most, calculated at medium risk.'), style: mutedText),
           const SizedBox(height: 14),
           for (final tip in tipsFor(services.planner, t)) _tip(context, tip, services.planner, t),
