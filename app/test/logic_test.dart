@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:homesweethome/banks.dart';
 import 'package:homesweethome/houses.dart';
 import 'package:homesweethome/interest.dart';
+import 'package:homesweethome/lease_page.dart';
 import 'package:homesweethome/lenders.dart';
 import 'package:homesweethome/loan_page.dart';
 import 'package:homesweethome/offers.dart';
@@ -35,6 +36,35 @@ void main() {
     expect({for (final p in german) p.id}.length, german.length);
     expect([for (final p in english) (p.id, p.important)], [for (final p in german) (p.id, p.important)]);
     expect(german.where((p) => p.important).length, inInclusiveRange(8, 15));
+  });
+
+  group('ground lease', () {
+    test('the example adds up month by month', () {
+      const e = LeaseExample();
+      expect((e.rent.round(), e.instalment.round()), (283, 525));
+      var debt = e.plot, months = 0;
+      while (debt > 0) {
+        debt += debt * e.interest / 1200 - e.instalment;
+        months++;
+      }
+      expect(e.loanYears * 12, closeTo(months, 1));
+      var years = 0, leased = 0.0, rent = e.rent * 12;
+      while (leased < e.loanPaid) {
+        leased += rent;
+        rent *= 1 + e.rise / 100;
+        years++;
+      }
+      expect(e.evenAfter, inInclusiveRange(years - 1, years));
+      expect(e.rentPaid(e.evenAfter), closeTo(e.loanPaid, 1));
+      expect(e.evenAfter, greaterThan(e.loanYears)); // else the text next to it would be wrong
+    });
+
+    test('the interest it names is still about what banks charge', () async {
+      final rates = InterestRates(client: MockClient((_) async => http.Response('', 503)));
+      await rates.load();
+      expect(usualLoanInterest, closeTo(rates.latest(Fixed.overTen), 0.5));
+      expect(usualGroundRent, lessThan(usualLoanInterest));
+    });
   });
 
   group('advert', () {

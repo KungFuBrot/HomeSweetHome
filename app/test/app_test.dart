@@ -197,6 +197,39 @@ void main() {
     }
   }
 
+  for (final lang in Lang.values) {
+    for (final (name, size, text) in [('a small phone', const Size(320, 640), 1.0), ('large letters', const Size(360, 740), 1.6)]) {
+      testWidgets('the page about ground leases fits on $name, ${lang.name}', (tester) async {
+        final s = services(lang, full: true), t = Texts(lang);
+        await open(tester, s, size: size, text: text);
+        await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.byIcon(Icons.lightbulb_outline)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t('Erbbaurecht (Erbpacht)', 'Ground lease (Erbbaurecht)')));
+        await tester.pumpAndSettle();
+        await reach(tester, find.text(t('Umfrage 2022: Heimfall', 'Survey 2022: Heimfall')));
+        await scrollThrough(tester);
+        expect(find.text(t('Umfrage 2022: Heimfall', 'Survey 2022: Heimfall')).hitTestable(), findsOneWidget); // the end
+        s.planner.save();
+      });
+    }
+  }
+
+  testWidgets('from the ground lease straight to the expenses', (tester) async {
+    final s = services(Lang.de, full: true);
+    await open(tester, s);
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.byIcon(Icons.lightbulb_outline)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Erbbaurecht (Erbpacht)'));
+    await tester.pumpAndSettle();
+    final button = find.text('Zu euren Ausgaben');
+    await reach(tester, button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text(PlanStep.expenses.title(const Texts(Lang.de))).hitTestable(), findsOneWidget);
+    expect(find.text('Wohnungsmiete inkl. Nebenkosten').hitTestable(), findsOneWidget);
+    s.planner.save();
+  });
+
   testWidgets('points of the checklist are ticked for one house', (tester) async {
     final s = services(Lang.de, full: true);
     await open(tester, s);

@@ -172,7 +172,7 @@ List<ViewingPart> viewingList(Texts t) => [
       ),
       ViewingPoint('burdens', t('Bei Gemeinde oder Landkreis nach Baulasten und Altlasten fragen.', 'Ask the municipality or district about building obligations (Baulasten) and contaminated soil.'), why: t('Beides steht nicht im Grundbuch.', 'Neither is in the land register.')),
       ViewingPoint('charges', t('Sind alle Beiträge für Straße und Anschlüsse bezahlt?', 'Have all charges for the road and connections been paid?')),
-      ViewingPoint('monument', t('Steht das Haus unter Denkmalschutz, oder gehört das Grundstück jemand anderem (Erbbaurecht)?', 'Is the house a listed building, or does the land belong to someone else (Erbbaurecht)?')),
+      ViewingPoint('monument', t('Steht das Haus unter Denkmalschutz, oder gehört das Grundstück jemand anderem (Erbbaurecht)?', 'Is the house a listed building, or does the land belong to someone else (Erbbaurecht)?'), why: t('Was ein Erbbaurecht bedeutet, steht unter „Tipps“.', 'What a ground lease means is explained under “Tips”.')),
     ],
   ),
   (

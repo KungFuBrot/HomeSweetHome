@@ -3,6 +3,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'lease_page.dart';
 import 'planner.dart';
 import 'services.dart';
 import 'steps.dart';
@@ -32,6 +33,12 @@ class TipsPage extends StatelessWidget {
                 text: t('Was ihr euch ansehen und fragen solltet', 'What to look at and what to ask'),
                 onTap: () => openViewing(context, services.planner),
               ),
+              LinkRow(
+                icon: Icons.landscape_outlined,
+                title: t('Erbbaurecht (Erbpacht)', 'Ground lease (Erbbaurecht)'),
+                text: t('Haus ohne Grundstück: wann es sinnvoll ist und wie groß die Risiken sind', 'A house without its land: when it makes sense and how real the risks are'),
+                onTap: () => openLease(context, services.planner),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -54,17 +61,7 @@ class TipsPage extends StatelessWidget {
                   t('Erst mit der schriftlichen Zusage der Bank zum Notar gehen.', 'Go to the notary only with the written commitment of the bank.'),
                   t('Doppelte Wohnkosten in der Übergangszeit einplanen.', 'Plan for paying rent and loan at the same time for a while.'),
                 ])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.check_circle_outline, size: 20, color: Palette.accent)),
-                        const SizedBox(width: 10),
-                        Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, height: 1.45))),
-                      ],
-                    ),
-                  ),
+                  IconLine(text, icon: Icons.check_circle_outline, color: Palette.accent),
               ],
             ),
           ),

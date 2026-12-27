@@ -385,6 +385,28 @@ class EmptyNote extends StatelessWidget {
   );
 }
 
+/// One point of a list, with its icon in front.
+class IconLine extends StatelessWidget {
+  const IconLine(this.text, {super.key, required this.icon, required this.color});
+
+  final String text;
+  final IconData icon;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(padding: const EdgeInsets.only(top: 1), child: Icon(icon, size: 20, color: color)),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: const TextStyle(fontSize: 14.5, height: 1.45))),
+      ],
+    ),
+  );
+}
+
 /// Name on the left, value on the right.
 class Fact extends StatelessWidget {
   const Fact(this.name, this.value, {super.key, this.strong = false, this.color, this.note});

@@ -42,9 +42,20 @@ No portal allows other apps to show its adverts: the [API of ImmoScout24](https:
 - Energy certificate at the viewing at the latest: § 80 (4) GModG.
 - Lead pipes: [§ 17 TrinkwV](https://www.gesetze-im-internet.de/trinkwv_2023/__17.html).
 
+## Ground lease
+
+`app/lib/lease_page.dart` explains the Erbbaurecht. Read on 27 December 2026:
+
+- **Law:** [ErbbauRG](https://www.gesetze-im-internet.de/erbbauv/). § 9a limits on raising the ground rent, §§ 5 and 7 consent to sale and loan, § 9 (4) Heimfall for arrears only once two yearly amounts are owed, §§ 27 and 32 compensation, which a contract may rule out unless the lease was meant for people with little money. Property transfer tax also counts the ground rent still to come: [§ 9 (2) no. 2 GrEStG](https://www.gesetze-im-internet.de/grestg_1983/__9.html).
+- **Ground rent, consent, compensation:** [survey of 2026](https://www.erbbaurechtsverband.de/2026/06/16/erbbaurechtsmonitor-2026/) by the association of the land owners (average for homes 3.42%; the charts are pictures in the PDF). **Heimfall:** its [survey of 2022](https://www.presseportal.de/en/download/document/6270d3fc270000fd2ce417c5-pm-heimfall-umfrage.pdf).
+- **Share of all plots, banks, resale:** [study by bulwiengesa for Berlin Hyp](https://www.kreditwesen.de/sites/default/files/content/inserts/2025/volltext_kurzstudie_erbbaurecht_berlin_hyp.pdf), [Interhyp](https://www.interhyp.de/ratgeber/immobilienkauf/erbbaurecht/) (60 and 40 years left), [checklist of the Pfandbrief banks](https://www.pfandbrief.de/wp-content/uploads/2026/01/Anlage-Checkliste-Indeckungnahme-bei-Erbbaurechtsfinanzierungen-ID-63415.pdf) (loan paid off ten years before the end).
+- **Contracts that end:** [Wasserburg](https://www.wasserburger-stimme.de/2026/09/28/wie-geht-es-weiter-mit-den-erbbaurrechten/), [Lüneburg](https://www.lgheute.de/hansestadt-lueneburg/menu-hansestadt-politik-und-verwaltung/12512-erbbauzins-soll-drastisch-sinken.html).
+
+How likely each risk is called is our own judgement, and the page says so. `LeaseExample` does the arithmetic of the example; a test fails when the interest it names is more than half a point away from `interest.json`.
+
 ## To check every year
 
-The duties in the viewing checklist (above), property transfer tax (`transferTax`), child benefit (`childBenefit`), amounts and limits of KfW 308 (`OldHouseLoan`); the guideline of that programme ran until 31 December 2026.
+The duties in the viewing checklist (above), `usualGroundRent` and `usualLoanInterest` in `lease_page.dart`, property transfer tax (`transferTax`), child benefit (`childBenefit`), amounts and limits of KfW 308 (`OldHouseLoan`); the guideline of that programme ran until 31 December 2026.
 
 ## App
 
