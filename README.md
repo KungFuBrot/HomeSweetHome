@@ -33,7 +33,7 @@ The [first version of the planner](https://kungfubrot.github.io/HomeSweetHome/cl
 cd app && flutter test && flutter build apk
 ```
 
-Data, formulas and releases: [docs/technical.md](docs/technical.md)
+What it is meant to be: [docs/SPEC.md](docs/SPEC.md). Data, formulas and releases: [docs/technical.md](docs/technical.md)
 
 ## Sources
 
