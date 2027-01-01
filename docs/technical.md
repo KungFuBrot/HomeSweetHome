@@ -26,7 +26,7 @@ No portal allows other apps to show its adverts: the [API of ImmoScout24](https:
 
 `readAdvert` in `app/lib/houses.dart` reads price, size, town and more from pasted or shared text. It works on the device, nothing is fetched.
 
-`app/lib/prompt_page.dart` writes the texts for an AI (`searchPrompt`, `ratingPrompt`). Nothing is sent, so the Content Security Policy needs no new address.
+`app/lib/prompt_page.dart` writes the texts for an AI (`searchPrompt`, `ratingPrompt`). They go to the share menu of Android or the browser (`lib/share.dart`) or to the clipboard. The app talks to no AI, so the Content Security Policy needs no new address. Browsers without a share menu only show the copy button.
 
 **Prices per district, not built in:** the [market data of the committees of valuation experts](https://redaktion-akoga.niedersachsen.de/startseite/download/daten_der_immobilienmarktberichte) have price ranges per m² for every district (`Abb_4_55`: detached houses). Their report says that parts of it and results may only be reproduced with permission of the editors, so ask redaktion-ak-oga@lgln.niedersachsen.de first.
 
@@ -62,7 +62,7 @@ The duties in the viewing checklist (above), `usualGroundRent` and `usualLoanInt
 ## App
 
 - Browser: `--no-web-resources-cdn`, the bundled Roboto and `web/flutter_bootstrap.js` keep Flutter from loading anything from Google. The Content Security Policy in `web/index.html` only allows the Bundesbank and OpenStreetMap; a new service has to be added there.
-- Android: other apps can share text with it (`MainActivity.kt`, `lib/share.dart`). Permissions: internet and the rough position, the latter only after a tap.
+- Android: other apps can share text with it, and it can share text with them (`MainActivity.kt`, `lib/share.dart`). Permissions: internet and the rough position, the latter only after a tap.
 - Preview: `flutter build web --no-web-resources-cdn`, then serve `app/build/web`.
 - The version is in `pubspec.yaml`, `settings_page.dart` and the README; a test compares them.
 

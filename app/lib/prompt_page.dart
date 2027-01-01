@@ -1,4 +1,4 @@
-/// Questions for an AI: looking for houses, or judging the ones that were found. The app only writes the text, it sends nothing.
+/// Questions for an AI: looking for houses, or judging the ones that were found. The app only writes the text; the user shares or copies it.
 library;
 
 import 'package:flutter/services.dart';
@@ -9,6 +9,7 @@ import 'houses_page.dart';
 import 'plan.dart' show stateNames;
 import 'planner.dart';
 import 'portals.dart';
+import 'share.dart';
 import 'spots.dart';
 import 'texts.dart';
 import 'ui.dart';
@@ -109,6 +110,12 @@ class _PromptPageState extends State<PromptPage> {
     messenger.showSnackBar(SnackBar(content: Text(t('Kopiert. Fügt den Text jetzt in eure KI ein.', 'Copied. Now paste the text into your AI.'))));
   }
 
+  Future<void> _share(String text, Texts t) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (await shareText(text)) return;
+    messenger.showSnackBar(SnackBar(content: Text(t('Teilen klappt hier nicht. Kopiert den Text stattdessen.', 'Sharing does not work here. Copy the text instead.'))));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Texts.of(context), planner = widget.planner, rating = widget.rating;
@@ -124,7 +131,9 @@ class _PromptPageState extends State<PromptPage> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                 children: [
                   Text(
-                    t('Kopiert den Text und fügt ihn in eine KI eurer Wahl ein, am besten in eine, die im Internet suchen kann.', 'Copy the text and paste it into an AI of your choice, ideally one that can search the internet.'),
+                    canShare
+                        ? t('Teilt den Text mit einer KI eurer Wahl oder kopiert ihn. Am besten passt eine, die im Internet suchen kann.', 'Share the text with an AI of your choice, or copy it. Ideally it can search the internet.')
+                        : t('Kopiert den Text und fügt ihn in eine KI eurer Wahl ein, am besten in eine, die im Internet suchen kann.', 'Copy the text and paste it into an AI of your choice, ideally one that can search the internet.'),
                     style: mutedText,
                   ),
                   const SizedBox(height: 8),
@@ -136,8 +145,8 @@ class _PromptPageState extends State<PromptPage> {
                     ),
                   IconLine(
                     rating
-                        ? t('Die App verschickt nichts. Im Text stehen die Angaben zum Haus, eure Wunschgröße und euer Höchstpreis, aber nicht Einkommen, Erspartes oder Notizen.', 'The app sends nothing. The text holds the details of the house, the size you want and your highest price, but not your income, savings or notes.')
-                        : t('Die App verschickt nichts. Im Text stehen nur Ort, Umkreis, Höchstpreis und Größe, aber nicht Einkommen oder Erspartes.', 'The app sends nothing. The text only holds place, radius, highest price and size, but not your income or savings.'),
+                        ? t('Ohne euch verschickt die App nichts. Im Text stehen die Angaben zum Haus, eure Wunschgröße und euer Höchstpreis, aber nicht Einkommen, Erspartes oder Notizen.', 'The app sends nothing by itself. The text holds the details of the house, the size you want and your highest price, but not your income, savings or notes.')
+                        : t('Ohne euch verschickt die App nichts. Im Text stehen nur Ort, Umkreis, Höchstpreis und Größe, aber nicht Einkommen oder Erspartes.', 'The app sends nothing by itself. The text only holds place, radius, highest price and size, but not your income or savings.'),
                     icon: Icons.lock_outline,
                     color: Palette.accent,
                   ),
@@ -172,9 +181,16 @@ class _PromptPageState extends State<PromptPage> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(onPressed: text.isEmpty ? null : () => _copy(text, t), icon: const Icon(Icons.copy, size: 20), label: Text(t('Text kopieren', 'Copy text'))),
+              child: Row(
+                children: [
+                  if (canShare) ...[
+                    Expanded(child: FilledButton.icon(onPressed: text.isEmpty ? null : () => _share(text, t), icon: const Icon(Icons.share, size: 20), label: Text(t('Teilen', 'Share')))),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: (canShare ? FilledButton.tonalIcon : FilledButton.icon)(onPressed: text.isEmpty ? null : () => _copy(text, t), icon: const Icon(Icons.copy, size: 20), label: Text(t('Kopieren', 'Copy'))),
+                  ),
+                ],
               ),
             ),
           ],

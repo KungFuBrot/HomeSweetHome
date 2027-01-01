@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart' show FontLoader, SystemChannels;
+import 'package:flutter/services.dart' show FontLoader, MethodChannel, PlatformException, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:homesweethome/banks.dart';
 import 'package:homesweethome/houses.dart';
@@ -164,8 +164,14 @@ void main() {
 
   for (final lang in Lang.values) {
     for (final (name, size, text) in [('a small phone', const Size(320, 640), 1.0), ('large letters', const Size(360, 740), 1.6)]) {
-      testWidgets('texts for an AI fit and are copied on $name, ${lang.name}', (tester) async {
-        final copied = <String>[];
+      testWidgets('texts for an AI fit, are copied and shared on $name, ${lang.name}', (tester) async {
+        final copied = <String>[], shared = <String>[];
+        const menu = MethodChannel('homesweethome/share');
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(menu, (call) async {
+          if (call.method == 'share') shared.add(call.arguments as String);
+          return null;
+        });
+        addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(menu, null));
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
           if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text'] as String);
           return null;
@@ -185,11 +191,14 @@ void main() {
             await tester.pumpAndSettle();
           }
           await scrollThrough(tester);
-          await tester.tap(find.text(t('Text kopieren', 'Copy text')));
+          await tester.tap(find.text(t('Teilen', 'Share')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(t('Kopieren', 'Copy')));
           await tester.pumpAndSettle();
           await tester.tap(find.byType(BackButton));
           await tester.pumpAndSettle();
         }
+        expect(shared, copied);
         expect(copied.first, contains('Lübeck'));
         expect(copied.last, contains('Charmantes Einfamilienhaus'));
         expect(copied.last, isNot(contains('Zu teuer')));
@@ -197,6 +206,23 @@ void main() {
       });
     }
   }
+
+  testWidgets('says so when the share menu does not open', (tester) async {
+    const menu = MethodChannel('homesweethome/share');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(menu, (call) async => call.method == 'share' ? throw PlatformException(code: 'error') : null);
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(menu, null));
+    final s = services(Lang.de, full: true);
+    await open(tester, s);
+    await tester.tap(find.byIcon(Icons.home_work_outlined));
+    await tester.pumpAndSettle();
+    await reach(tester, find.text('Mit KI suchen'));
+    await tester.tap(find.text('Mit KI suchen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Teilen'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Teilen klappt hier nicht'), findsOneWidget);
+    s.planner.save();
+  });
 
   testWidgets('current interest is taken over', (tester) async {
     final s = services(Lang.de, full: true);

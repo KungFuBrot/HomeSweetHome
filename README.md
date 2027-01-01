@@ -15,7 +15,7 @@
 ## What it does
 
 - **Budget:** the highest price at low, medium and high risk, or for the instalment you would like to pay. Every step is explained and can be changed.
-- **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits. For an AI of your choice, it writes a text to copy that looks for houses or assesses the ones you saved.
+- **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits. For an AI of your choice, it writes a text to share or copy that looks for houses or assesses the ones you saved.
 - **Loan:** current interest rates, banks nearby, intermediaries, subsidies, and your offers side by side
 - **Tips:** a checklist for viewing a house, the pros, cons and risks of a ground lease (Erbbaurecht), and what raises your price the most
 
