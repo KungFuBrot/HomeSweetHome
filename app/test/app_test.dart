@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter/services.dart' show FontLoader, SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:homesweethome/banks.dart';
 import 'package:homesweethome/houses.dart';
@@ -161,6 +161,42 @@ void main() {
     expect(s.planner.houses.single.price, 185000);
     s.planner.save();
   });
+
+  for (final lang in Lang.values) {
+    for (final (name, size, text) in [('a small phone', const Size(320, 640), 1.0), ('large letters', const Size(360, 740), 1.6)]) {
+      testWidgets('texts for an AI fit and are copied on $name, ${lang.name}', (tester) async {
+        final copied = <String>[];
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text'] as String);
+          return null;
+        });
+        addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+        final s = services(lang, full: true), t = Texts(lang);
+        await open(tester, s, size: size, text: text);
+        await tester.tap(find.byIcon(Icons.home_work_outlined));
+        await tester.pumpAndSettle();
+        for (final link in [t('Mit KI suchen', 'Search with AI'), t('Mit KI bewerten', 'Assess with AI')]) {
+          await reach(tester, find.text(link));
+          await tester.tap(find.text(link));
+          await tester.pumpAndSettle();
+          if (copied.isNotEmpty) {
+            await reach(tester, find.text('Zu teuer'));
+            await tester.tap(find.text('Zu teuer'));
+            await tester.pumpAndSettle();
+          }
+          await scrollThrough(tester);
+          await tester.tap(find.text(t('Text kopieren', 'Copy text')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byType(BackButton));
+          await tester.pumpAndSettle();
+        }
+        expect(copied.first, contains('Lübeck'));
+        expect(copied.last, contains('Charmantes Einfamilienhaus'));
+        expect(copied.last, isNot(contains('Zu teuer')));
+        s.planner.save();
+      });
+    }
+  }
 
   testWidgets('current interest is taken over', (tester) async {
     final s = services(Lang.de, full: true);

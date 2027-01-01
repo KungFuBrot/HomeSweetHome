@@ -173,7 +173,14 @@ class Planner extends ChangeNotifier {
   double priceWith(void Function(Plan plan) change) {
     final other = plan.copy();
     change(other);
-    final r = calculate(other);
+    return _limit(other);
+  }
+
+  /// The highest price for a house like this one, at the chosen level of risk.
+  double limitFor(House house) => _limit(house.applyTo(plan));
+
+  double _limit(Plan plan) {
+    final r = calculate(plan);
     return (basis == ownInstalment ? r.own : r.scenarios[basis]).price;
   }
 

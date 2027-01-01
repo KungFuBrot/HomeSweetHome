@@ -12,6 +12,7 @@ import 'package:homesweethome/offers.dart';
 import 'package:homesweethome/plan.dart';
 import 'package:homesweethome/planner.dart';
 import 'package:homesweethome/portals.dart';
+import 'package:homesweethome/prompt_page.dart';
 import 'package:homesweethome/spots.dart';
 import 'package:homesweethome/store.dart';
 import 'package:homesweethome/texts.dart';
@@ -310,6 +311,52 @@ https://www.immobilienscout24.de/expose/123456789.
         expect(w.isOn(plan), isTrue);
         w.set(plan, false);
         expect(jsonEncode(plan.toJson()), before);
+      }
+    });
+  });
+
+  group('text for an AI', () {
+    test('to search holds the same as a portal gets', () {
+      const wanted = Wanted(spot: luebeck, radius: 20, maxPrice: 337476, maxPriceWithoutAgent: 361234, minArea: 100, minRooms: 4);
+      final text = searchPrompt(wanted, de).replaceAll('\u00a0', ' ');
+      for (final part in ['Lübeck, Schleswig-Holstein, Umkreis 20 km', 'höchstens 337.000 €', 'höchstens 361.000 €', 'mindestens 100 m²', 'Zimmer: mindestens 4']) {
+        expect(text, contains(part));
+      }
+      final short = searchPrompt(const Wanted(spot: Spot('Berlin', 52.52, 13.4, state: 'BE'), radius: 10, maxPrice: 300000, maxPriceWithoutAgent: 300400), const Texts(Lang.en));
+      expect(short, contains('Place: Berlin, within 10 km'));
+      for (final part in ['at least', 'pays no agent']) {
+        expect(short, isNot(contains(part)));
+      }
+    });
+
+    test('to assess holds the house and its limit, and nothing private', () {
+      final p = planner()
+        ..edit((p) => p.persons.first.name = 'Erika Muster')
+        ..minRooms = 4;
+      final full = House(id: 1, name: 'Haus am See', price: 250000, area: 109, plot: 1250, rooms: 4.5, year: 1964, energy: 'H', agent: 0, renovation: 20000, link: 'https://example.org/1', note: 'Erbe von Oma', spot: luebeck);
+      for (final basis in [1, ownInstalment]) {
+        p.basis = basis;
+        final text = ratingPrompt([full], p, de).replaceAll('\u00a0', ' ');
+        final limit = de.money((p.limitFor(full) / 1000).floor() * 1000).replaceAll('\u00a0', ' ');
+        for (final part in ['Haus am See', 'https://example.org/1', 'Kaufpreis: 250.000 €', 'Höchstpreis für dieses Haus: $limit', 'Lübeck', '109 m²', '1.250 m²', '4,5', '1964', 'Energieklasse: H', 'Käuferprovision: keine', '20.000 €', 'mindestens 4 Zimmer']) {
+          expect(text, contains(part));
+        }
+        for (final part in ['Erika', 'Oma', '4.500', 'Ordne']) {
+          expect(text, isNot(contains(part)));
+        }
+      }
+      p.basis = 1;
+      expect(p.limitFor(full), HouseCheck(full, p.plan).limits[1]);
+      p.save();
+    });
+
+    test('to compare several houses leaves out what is unknown', () {
+      final text = ratingPrompt([House(id: 1, name: 'A', price: 200000), House(id: 2, link: 'http://example.org')], planner(), const Texts(Lang.en));
+      expect(text, contains('1. A\n- Price: €200,000'));
+      expect(text, contains('2. House without a name\n- The most'));
+      expect(text, contains('rank the houses'));
+      for (final part in ['Year built', 'Energy class', 'http://', 'null', 'Plot']) {
+        expect(text, isNot(contains(part)));
       }
     });
   });

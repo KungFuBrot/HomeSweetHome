@@ -83,8 +83,8 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             t(
-              'Kein Konto, kein Tracking, keine Werbung. Einkommen, Vermögen, Häuser und Angebote bleiben auf dem Gerät. Tippt ihr auf ein Portal, bekommt es Ort, Umkreis, Höchstpreis und Größe, sonst nichts.',
-              'No account, no tracking, no ads. Income, savings, houses and offers stay on the device. If you tap a portal, it gets place, radius, highest price and size, nothing else.',
+              'Kein Konto, kein Tracking, keine Werbung. Einkommen, Vermögen, Häuser und Angebote bleiben auf dem Gerät. Tippt ihr auf ein Portal, bekommt es Ort, Umkreis, Höchstpreis und Größe, sonst nichts. Texte für eine KI verschickt die App nicht, ihr kopiert sie selbst.',
+              'No account, no tracking, no ads. Income, savings, houses and offers stay on the device. If you tap a portal, it gets place, radius, highest price and size, nothing else. The app does not send the texts for an AI, you copy them yourselves.',
             ),
             style: const TextStyle(height: 1.5),
           ),

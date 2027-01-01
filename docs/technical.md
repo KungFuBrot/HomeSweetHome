@@ -26,6 +26,8 @@ No portal allows other apps to show its adverts: the [API of ImmoScout24](https:
 
 `readAdvert` in `app/lib/houses.dart` reads price, size, town and more from pasted or shared text. It works on the device, nothing is fetched.
 
+`app/lib/prompt_page.dart` writes the texts for an AI (`searchPrompt`, `ratingPrompt`). Nothing is sent, so the Content Security Policy needs no new address.
+
 **Prices per district, not built in:** the [market data of the committees of valuation experts](https://redaktion-akoga.niedersachsen.de/startseite/download/daten_der_immobilienmarktberichte) have price ranges per m² for every district (`Abb_4_55`: detached houses). Their report says that parts of it and results may only be reproduced with permission of the editors, so ask redaktion-ak-oga@lgln.niedersachsen.de first.
 
 ## Loan

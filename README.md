@@ -15,13 +15,13 @@
 ## What it does
 
 - **Budget:** the highest price at low, medium and high risk, or for the instalment you would like to pay. Every step is explained and can be changed.
-- **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits.
+- **Houses:** choose a place and radius, and ImmoScout24, Kleinanzeigen, ohne-makler.net or the savings banks' portal open with your own limits filled in. Paste or share an advert, and the app says whether that house fits. For an AI of your choice, it writes a text to copy that looks for houses or assesses the ones you saved.
 - **Loan:** current interest rates, banks nearby, intermediaries, subsidies, and your offers side by side
 - **Tips:** a checklist for viewing a house, the pros, cons and risks of a ground lease (Erbbaurecht), and what raises your price the most
 
 ## Good to know
 
-- **Your figures stay on your device.** No account, no tracking, no ads. A portal you tap gets place, radius, price and size, nothing else.
+- **Your figures stay on your device.** No account, no tracking, no ads. A portal you tap gets place, radius, price and size, nothing else. The text for an AI leaves out income, savings and notes, and only you send it.
 - **The app shows no adverts itself,** as no portal gives them away. The lists of banks are neither ratings nor advertising.
 - It is a calculator with simplified assumptions, **not financial, tax or legal advice**.
 

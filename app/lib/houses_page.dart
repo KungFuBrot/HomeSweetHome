@@ -9,6 +9,7 @@ import 'houses.dart';
 import 'map_page.dart';
 import 'planner.dart';
 import 'portals.dart';
+import 'prompt_page.dart';
 import 'services.dart';
 import 'spot_sheet.dart';
 import 'spots.dart';
@@ -113,6 +114,12 @@ class _HousesPageState extends State<HousesPage> with AutomaticKeepAliveClientMi
         RowPanel(
           children: [
             for (final p in portals) LinkRow(icon: Icons.search, title: p.name, text: p.about(t), external: true, onTap: () => openLink(context, p.address(w))),
+            LinkRow(
+              icon: Icons.auto_awesome,
+              title: t('Mit KI suchen', 'Search with AI'),
+              text: t('Fertiger Text für eine KI eurer Wahl', 'Ready-made text for an AI of your choice'),
+              onTap: () => openSearchPrompt(context, _planner),
+            ),
           ],
         ),
     ],
@@ -191,6 +198,10 @@ class _HousesPageState extends State<HousesPage> with AutomaticKeepAliveClientMi
         ),
       for (final (house, check) in checked) HouseCard(house: house, check: check, from: _planner.spot, onTap: () => openHouse(context, widget.services, house)),
       FilledButton.icon(icon: const Icon(Icons.add), label: Text(t('Haus prüfen und merken', 'Check and save a house')), onPressed: () => addHouse(context, widget.services)),
+      if (checked.isNotEmpty) ...[
+        const SizedBox(height: 6),
+        TextButton.icon(icon: const Icon(Icons.auto_awesome, size: 19), label: Text(t('Mit KI bewerten', 'Assess with AI')), onPressed: () => openRatingPrompt(context, _planner)),
+      ],
       const SizedBox(height: 12),
     ];
   }
