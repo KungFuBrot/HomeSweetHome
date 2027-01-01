@@ -8,7 +8,7 @@
 
 ## Install
 
-1. On the phone, download [HomeSweetHome-1.2.0.apk](https://github.com/KungFuBrot/HomeSweetHome/releases/download/v1.2.0/HomeSweetHome-1.2.0.apk) (Android 8 or newer).
+1. On the phone, download [HomeSweetHome-1.3.0.apk](https://github.com/KungFuBrot/HomeSweetHome/releases/download/v1.3.0/HomeSweetHome-1.3.0.apk) (Android 8 or newer).
 2. Open the file. Android asks once whether your browser may install apps: allow it.
 3. If Play Protect warns about an unknown developer, choose **More details → Install anyway**. The app is not in the Play Store, so Google does not know it.
 
